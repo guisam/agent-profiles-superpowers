@@ -1,0 +1,59 @@
+name: Skill adaptation review
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "packages/**"
+      - "workflow/drift/**"
+      - ".github/workflows/skill-drift.yml"
+  push:
+    branches: ["pilot/138-skill-drift"]
+    paths:
+      - "workflow/drift/**"
+      - ".github/workflows/skill-drift.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/checkout@v7
+        with:
+          repository: guisam/Agent-Profiles
+          ref: 2de3c7b1a190ad0a052c4ab9f90ce16d03d5b646
+          path: .tools/ap
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --omit=dev --no-audit --no-fund
+        working-directory: .tools/ap
+      - name: Read the pinned Superpowers revision
+        id: pin
+        shell: bash
+        run: |
+          revision=$(cat workflow/drift/upstream.txt)
+          [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          repository: obra/superpowers
+          ref: ${{ steps.pin.outputs.revision }}
+          path: .tools/upstream
+          persist-credentials: false
+      - name: Summarize the baseline and incoming release
+        shell: bash
+        run: |
+          for mode in baseline incoming; do
+            args=()
+            if [[ "$mode" == incoming ]]; then args=(--upstream .tools/upstream); fi
+            node workflow/drift/report.mjs --ap .tools/ap "${args[@]}" > "$RUNNER_TEMP/$mode.txt"
+            echo "### Superpowers $mode" >> "$GITHUB_STEP_SUMMARY"
+            sed 's/^/    /' "$RUNNER_TEMP/$mode.txt" >> "$GITHUB_STEP_SUMMARY"
+          done

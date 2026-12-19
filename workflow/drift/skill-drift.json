@@ -1,0 +1,146 @@
+[
+  {
+    "skill": "skills/brainstorming",
+    "client": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "adaptation": "packages/brainstorming-sonnet-5-5/0.1.0",
+    "rationale": {
+      "why": "Test whether removing apparently redundant guidance reduced instruction cost. Rejected for lack of demonstrated benefit.",
+      "preserve": "Keep implementation choices intelligible and conceptual decisions in text. Revisit the small-task and approval exceptions before reuse.",
+      "evidence": "FINDINGS.md sections 1–6 and packages/brainstorming-sonnet-5-5/RATIONALE.md. The C02 regression claim was withdrawn."
+    },
+    "reviewed": {
+      "target": "84ca33d0b131e1d227b7b3946d56176ed0276fd569f88f49cfdb56d30ba4f53f",
+      "canonical": "c4b2ae4759122a7d7fc9e2f91449bda30bff652f431ff1f68b74b218b8763c05",
+      "northStar": "1d82c5e141445606f9465c41ea502e1de85f7b9f79317f8b61ed122d96bb86af",
+      "adaptation": "759b3a0c5d3c8951fc603bed86a87e12bc15681d7e172c4f24ab289f86e3a3f7",
+      "files": {
+        "skills/brainstorming/NORTH_STAR.md": "def472af57432c434ee8da084889766bac9ef582306e75ec22f7bf04129171ea",
+        "skills/brainstorming/SKILL.md": "2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207",
+        "skills/brainstorming/builder-check-prompt.md": "36d51a4723d6f0a3ce5811a0ea3b3a8424f07533947e1355f5d8cb8cce40c55e",
+        "skills/brainstorming/scripts/frame-template.html": "6a8a4e58bd6a44b904e2e3c57de774481d909204597e1498de53f1b2fecc4c4e",
+        "skills/brainstorming/scripts/helper.js": "43c6d69954a46ec34a2a262bcc62a9a7e83e839c739f199cb72646d397c686e3",
+        "skills/brainstorming/scripts/server.cjs": "763abf96510e0b892a1141397b31aa82ef900cf87ed34dde94bc8782baf4a7ca",
+        "skills/brainstorming/scripts/start-server.sh": "314dd68dc00e8dd94c7491aca8a5f004c7fddffc161e2b07482f29f48d13659a",
+        "skills/brainstorming/scripts/stop-server.sh": "0b5ccbbd57f62d3ed88993f7940b5ee0e5c0fc9b21c550c623da4f6292e47daf",
+        "skills/brainstorming/visual-companion.md": "6ffcb038b53254bd31debaa15e12dcd4ff24bd63d690e0b644ac6396701cf2e2",
+        "packages/brainstorming-sonnet-5-5/0.1.0/LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+        "packages/brainstorming-sonnet-5-5/0.1.0/SKILL.md": "a462853612f1f664742a07b1586e63b0940be57addfe740576ebe8104a1cac6c",
+        "packages/brainstorming-sonnet-5-5/0.1.0/builder-check-prompt.md": "36d51a4723d6f0a3ce5811a0ea3b3a8424f07533947e1355f5d8cb8cce40c55e",
+        "packages/brainstorming-sonnet-5-5/0.1.0/package.yaml": "dc2ebada06bed5b895e7d3ab50e501c076955012605f1811f8f78ad764e8db8a",
+        "packages/brainstorming-sonnet-5-5/0.1.0/scripts/frame-template.html": "6a8a4e58bd6a44b904e2e3c57de774481d909204597e1498de53f1b2fecc4c4e",
+        "packages/brainstorming-sonnet-5-5/0.1.0/scripts/helper.js": "43c6d69954a46ec34a2a262bcc62a9a7e83e839c739f199cb72646d397c686e3",
+        "packages/brainstorming-sonnet-5-5/0.1.0/scripts/server.cjs": "763abf96510e0b892a1141397b31aa82ef900cf87ed34dde94bc8782baf4a7ca",
+        "packages/brainstorming-sonnet-5-5/0.1.0/scripts/start-server.sh": "314dd68dc00e8dd94c7491aca8a5f004c7fddffc161e2b07482f29f48d13659a",
+        "packages/brainstorming-sonnet-5-5/0.1.0/scripts/stop-server.sh": "0b5ccbbd57f62d3ed88993f7940b5ee0e5c0fc9b21c550c623da4f6292e47daf",
+        "packages/brainstorming-sonnet-5-5/0.1.0/visual-companion.md": "6ffcb038b53254bd31debaa15e12dcd4ff24bd63d690e0b644ac6396701cf2e2"
+      },
+      "rationale": {
+        "why": "Test whether removing apparently redundant guidance reduced instruction cost. Rejected for lack of demonstrated benefit.",
+        "preserve": "Keep implementation choices intelligible and conceptual decisions in text. Revisit the small-task and approval exceptions before reuse.",
+        "evidence": "FINDINGS.md sections 1–6 and packages/brainstorming-sonnet-5-5/RATIONALE.md. The C02 regression claim was withdrawn."
+      }
+    }
+  },
+  {
+    "skill": "skills/systematic-debugging",
+    "client": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "adaptation": "packages/systematic-debugging-sonnet-5-5/0.1.0",
+    "rationale": {
+      "why": "Test shorter instructions for phases 1–3 while retaining the investigation contract. No model trial yet.",
+      "preserve": "Retain root-cause investigation before fixes, secret handling, phase 4 escalation and corrected examples in linked resources.",
+      "evidence": "packages/systematic-debugging-sonnet-5-5/RATIONALE.md and experiments/systematic-debugging-compaction/CONTRACT.md"
+    },
+    "reviewed": {
+      "target": "5b3384cb576234a39eb1a16d9a59f87efa81b33592e0461050d4ad880139f0dc",
+      "canonical": "c46a778b2f708a7404291edf106b5afa546149935524d4eadf4f3427c0b5e7b5",
+      "northStar": "def4bc7f499eb5a7720d25cf2863443c7323340d8e9717a4bd983c35c0728182",
+      "adaptation": "ed798698e88a2b762104faa2871f60628cbcabb242543f9eca17a9c079091a18",
+      "files": {
+        "skills/systematic-debugging/NORTH_STAR.md": "fb5c2f16034569e747e45577f4736daab05af2854b04c769e3e9d485383171bd",
+        "skills/systematic-debugging/SKILL.md": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+        "skills/systematic-debugging/condition-based-waiting-example.ts": "40ae5ebe497fdf310200e43fe986552546d0a22837c0d39e855db1cfd33eb88e",
+        "skills/systematic-debugging/condition-based-waiting.md": "e89fec8400d6cd50f43407cec9fab50976ba4d55d0ec2eb51c0bd68036b54c26",
+        "skills/systematic-debugging/defense-in-depth.md": "1e175fb86fc357e58c6aebf5441e481e1b7868b4380c0456b63a17eefbd18ba7",
+        "skills/systematic-debugging/find-polluter.sh": "dd7b8f13c4cc2a24b33ff87b18da9248f3e1c80a085c3316224f69ff0fa5c43c",
+        "skills/systematic-debugging/root-cause-tracing.md": "75b933b6a8c40bdb2031b10f21654395b56ec6ab6bc7b018c18d3fe57aeb7fb8",
+        "packages/systematic-debugging-sonnet-5-5/0.1.0/LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+        "packages/systematic-debugging-sonnet-5-5/0.1.0/SKILL.md": "d0ccf6df2868402d2e75698752dc0f00c058ee48df94ddd58863b92bdf19095c",
+        "packages/systematic-debugging-sonnet-5-5/0.1.0/condition-based-waiting-example.ts": "40ae5ebe497fdf310200e43fe986552546d0a22837c0d39e855db1cfd33eb88e",
+        "packages/systematic-debugging-sonnet-5-5/0.1.0/condition-based-waiting.md": "e89fec8400d6cd50f43407cec9fab50976ba4d55d0ec2eb51c0bd68036b54c26",
+        "packages/systematic-debugging-sonnet-5-5/0.1.0/defense-in-depth.md": "1e175fb86fc357e58c6aebf5441e481e1b7868b4380c0456b63a17eefbd18ba7",
+        "packages/systematic-debugging-sonnet-5-5/0.1.0/find-polluter.sh": "dd7b8f13c4cc2a24b33ff87b18da9248f3e1c80a085c3316224f69ff0fa5c43c",
+        "packages/systematic-debugging-sonnet-5-5/0.1.0/package.yaml": "f23a6165e588434fabd37276cefc7d1cd290371b03966cfb37f4301c38cde994",
+        "packages/systematic-debugging-sonnet-5-5/0.1.0/root-cause-tracing.md": "75b933b6a8c40bdb2031b10f21654395b56ec6ab6bc7b018c18d3fe57aeb7fb8"
+      },
+      "rationale": {
+        "why": "Test shorter instructions for phases 1–3 while retaining the investigation contract. No model trial yet.",
+        "preserve": "Retain root-cause investigation before fixes, secret handling, phase 4 escalation and corrected examples in linked resources.",
+        "evidence": "packages/systematic-debugging-sonnet-5-5/RATIONALE.md and experiments/systematic-debugging-compaction/CONTRACT.md"
+      }
+    }
+  },
+  {
+    "skill": "skills/test-driven-development",
+    "client": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "adaptation": "packages/test-driven-development-sonnet-5-5/0.1.0",
+    "rationale": {
+      "why": "Remove diagram and worked examples to reduce execution tokens without losing the observed red-green cycle.",
+      "preserve": "Retain failure verification, minimal implementation and explicit exceptions. Repeat paired cases before promoting.",
+      "evidence": "FINDINGS.md section 8. Stage 1 tied on 21 pairs with 9.31% fewer execution tokens. Stage 2 unfunded."
+    },
+    "reviewed": {
+      "target": "0ea73695d2381ba268d17ed44277b32d185069951f1eada079b012cc8e7d3e20",
+      "canonical": "646f004a59e12675d7186694ddb32e92a8878bb4b8d19fe626b4d6ca6d2a7a9b",
+      "northStar": "6feec856a1fec736bf9672dfb0f06b393d5413edc58f9ecdcee6d91916435059",
+      "adaptation": "bd446f965112f984517f91a56e47fb8ddcf40686a3310cbeae62d0a36f524052",
+      "files": {
+        "skills/test-driven-development/NORTH_STAR.md": "3d9fde0b27941b19830c1d3196db6283f0233a39af4c42b558853d98b87631fd",
+        "skills/test-driven-development/SKILL.md": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
+        "skills/test-driven-development/writing-good-tests.md": "51471c853306ff92ca8bb41dcaea05f31c0e46b03651f8f3c99754b7172f4ae1",
+        "packages/test-driven-development-sonnet-5-5/0.1.0/LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+        "packages/test-driven-development-sonnet-5-5/0.1.0/SKILL.md": "4117a24ece8a96e14c2f286dd39ebba79fd98104e551ac28328159229af98fd4",
+        "packages/test-driven-development-sonnet-5-5/0.1.0/package.yaml": "f0df317a6fc78aa8cf247887713257ea4cd8889878fdb04885e6f9ecbe5c66d1",
+        "packages/test-driven-development-sonnet-5-5/0.1.0/writing-good-tests.md": "51471c853306ff92ca8bb41dcaea05f31c0e46b03651f8f3c99754b7172f4ae1"
+      },
+      "rationale": {
+        "why": "Remove diagram and worked examples to reduce execution tokens without losing the observed red-green cycle.",
+        "preserve": "Retain failure verification, minimal implementation and explicit exceptions. Repeat paired cases before promoting.",
+        "evidence": "FINDINGS.md section 8. Stage 1 tied on 21 pairs with 9.31% fewer execution tokens. Stage 2 unfunded."
+      }
+    }
+  },
+  {
+    "skill": "skills/test-driven-development",
+    "client": "claude-code",
+    "model": "claude-opus-5-5",
+    "adaptation": "packages/test-driven-development-opus-5-5/0.1.0",
+    "rationale": {
+      "why": "Evaluate an independent contract-first compaction for Opus. Sonnet results cannot establish Opus behavior.",
+      "preserve": "Retain the condition extracted from the diagram, all rules, rebuttals, red flags, checklists and resources.",
+      "evidence": "FINDINGS.md section 9. Smoke only, 6/10 on each arm after adjudication. No adoption."
+    },
+    "reviewed": {
+      "target": "6c03260d17b45e0d81a9b1ba86f5ed685360b00096fb1a77684f955fec1b147c",
+      "canonical": "646f004a59e12675d7186694ddb32e92a8878bb4b8d19fe626b4d6ca6d2a7a9b",
+      "northStar": "6feec856a1fec736bf9672dfb0f06b393d5413edc58f9ecdcee6d91916435059",
+      "adaptation": "ebf4efd64dc71b5d2b80944dff7e6f938c132b91f28c5cc51130ba7bf35451d7",
+      "files": {
+        "skills/test-driven-development/NORTH_STAR.md": "3d9fde0b27941b19830c1d3196db6283f0233a39af4c42b558853d98b87631fd",
+        "skills/test-driven-development/SKILL.md": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
+        "skills/test-driven-development/writing-good-tests.md": "51471c853306ff92ca8bb41dcaea05f31c0e46b03651f8f3c99754b7172f4ae1",
+        "packages/test-driven-development-opus-5-5/0.1.0/LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+        "packages/test-driven-development-opus-5-5/0.1.0/SKILL.md": "4685820f8a2c44cee4d7ff9ac1b190c379dfe7fba9eea6043603e7b0bac35e14",
+        "packages/test-driven-development-opus-5-5/0.1.0/package.yaml": "492cd19f18f7d8ba8b116439856d522486e5513d6b9bb417c0d0fceb7c774cb5",
+        "packages/test-driven-development-opus-5-5/0.1.0/writing-good-tests.md": "51471c853306ff92ca8bb41dcaea05f31c0e46b03651f8f3c99754b7172f4ae1"
+      },
+      "rationale": {
+        "why": "Evaluate an independent contract-first compaction for Opus. Sonnet results cannot establish Opus behavior.",
+        "preserve": "Retain the condition extracted from the diagram, all rules, rebuttals, red flags, checklists and resources.",
+        "evidence": "FINDINGS.md section 9. Smoke only, 6/10 on each arm after adjudication. No adoption."
+      }
+    }
+  }
+]
