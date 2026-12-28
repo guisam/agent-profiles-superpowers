@@ -1,10 +1,6 @@
 # Rationale: `@apsp/brainstorming-sonnet-5-5@0.1.0`
 
-**Status: rejected 2026-11-07** (pilot `apsp-bs-001`: one must-pass regression, C02). Retained as a failed variant; do not select it. See `evaluations/brainstorming/RESULTS.md`.
-
-Status: **candidate, unvalidated**. It is selected only for exact model
-`claude-sonnet-5-5` in a consumer that opts in. Every other model gets
-`@apsp/brainstorming-upstream@7.0.2`.
+**Rejected for lack of demonstrated benefit (2026-11-07).** Keep this Sonnet 5.5 experiment inactive. The [audit](../../FINDINGS.md#L121) withdrew the original C02 regression claim. See the [trial results](../../evaluations/brainstorming/RESULTS.md) for the historical record.
 
 ## Selection from the knowledge evidence
 

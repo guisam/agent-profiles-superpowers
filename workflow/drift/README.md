@@ -1,6 +1,6 @@
 # Review upstream skill changes
 
-This pilot compares [Superpowers 7.0.2](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7)
+This installation compares [Superpowers 7.0.2](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7)
 with [7.1.0](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195).
 The comparison uses the full upstream trees plus local statements of intent.
 The [manifest](skill-drift.json) records four inactive Claude Code experiments.
@@ -8,31 +8,37 @@ Its reviewed values are comparison snapshots only. They confer no approval to
 ship a candidate. The three North Stars are companion proposals for review,
 not statements by the upstream authors.
 
-## Reproduce the report
+## Run a review
 
-Use Node 24, Git and npm. From the companion repository root, choose unused
-directories for the two read-only inputs. This PowerShell example fetches
-pinned commits and installs the AP runtime dependencies with scripts disabled.
+Use Node.js 24, Git and npm. Start from a clean clone or skip the first two
+commands if you already have the companion. Review the lockfile before installation.
 
-```powershell
-$ap = Join-Path $env:TEMP ("ap-" + [guid]::NewGuid())
-$up = Join-Path $env:TEMP ("sp-" + [guid]::NewGuid())
-git init -q $ap
-git -C $ap fetch --depth 1 https://github.com/guisam/Agent-Profiles.git 2de3c7b1a190ad0a052c4ab9f90ce16d03d5b646
-git -C $ap checkout --detach FETCH_HEAD
-npm ci --prefix $ap --omit=dev --ignore-scripts --no-audit --no-fund
-git init -q $up
-git -C $up fetch --depth 1 https://github.com/obra/superpowers.git (Get-Content workflow/drift/upstream.txt)
-npm run drift -- --ap $ap
-npm run drift -- --ap $ap --upstream $up
-npm run drift -- --ap $ap --upstream $up --details
+```sh
+git clone https://github.com/guisam/agent-profiles-superpowers.git
+cd agent-profiles-superpowers
+npm ci --ignore-scripts
+npm run drift
+npm run drift:upstream
 ```
 
-The first run checks the local baseline. The second lists files and affected
-models. The third includes verified excerpts. Use `node workflow/drift/report.mjs`
-with the same flags and `--json` for machine-readable output. Keep excerpts
-local when working with private material. Reuse the two directories for
-subsequent runs. The runner removes its own temporary comparison trees.
+The private companion tooling is version 0.2.0. Run npm ci again when upgrading
+from the pilot. It installs Agent Profiles 0.54.2 locally. No separate AP checkout,
+global install, signing key, model account or configuration migration is needed.
+
+- **Local baseline.** After installation, `npm run drift` works offline.
+- **Pinned comparison.** `npm run drift:upstream` fetches only the commit in
+  [upstream.txt](upstream.txt) from obra/superpowers into a temporary bare
+  Git repository. It reads file contents without running upstream scripts.
+  Nothing follows the latest release automatically.
+- **Inspect changes.** Use `npm run drift:upstream -- --details` for excerpts
+  or `npm run --silent drift:upstream -- --json` for JSON. Keep excerpts local
+  when reviewing private material. Temporary trees are removed on exit.
+- **Offline comparison.** Use `npm run drift -- --upstream <local-repository>`
+  with an existing Git repository containing the pinned commit. Developers
+  can still add `--ap <AP-source-checkout>` to test a source build.
+- **GitHub.** Open Actions → Skill adaptation review → Summary for a relevant
+  pull request, main push or manual run. Drift is advisory. A successful run
+  means the comparison completed. Read the affected rows before deciding.
 
 The baseline strips only the companion wrapper files `package.yaml` and
 `LICENSE` from the original packages. It reads the incoming Git blobs directly
@@ -52,16 +58,21 @@ changes. The private npm package versions the pilot tooling only.
   Their [prior findings](../../FINDINGS.md) remain model-specific.
 
 The retired sequencing experiment and unpublished local variants are outside
-this pilot. It measures two models in one client. Cross-client evidence is
+this installation. It measures two models in one client. Cross-client evidence is
 still needed.
 
 For the next release, change [upstream.txt](upstream.txt) to a full upstream
-commit and fetch it into the same upstream repository. The advisory
+commit and run `npm run drift:upstream`. The advisory
 [workflow](../../.github/workflows/skill-drift.yml) posts filenames and
 rationales in the Actions summary. For edits to a candidate or local intent,
 pass `--base <clean-companion-checkout>` pointing at the previously reviewed
 trees to recover excerpts. Without matching bytes the report still names
 changes from the saved file index.
+
+Security flags are prompts for review. Inspect removed code, external resources
+and dependencies outside the tracked trees. For example, the 7.1.0 update
+changes the test server lockfile outside the three skills. Check registry
+origins and integrity independently. A clean report cannot prove safety.
 
 Review the actual differences and the prior reason before changing a baseline.
 If updating the upstream default, prepare a separate versioned package, update

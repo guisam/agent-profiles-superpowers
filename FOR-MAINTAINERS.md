@@ -3,6 +3,8 @@
 A short overview for maintainers of [Superpowers](https://github.com/obra/superpowers) and similar skill
 sets. The full walkthrough is the [maintainer guide](workflow/GUIDE.md).
 
+For upstream changes, start with the [adaptation review](workflow/drift/README.md). It runs without model access.
+
 ## The idea
 
 Some Superpowers skills carry teaching that a strong model may not need, such

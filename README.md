@@ -20,9 +20,21 @@ isolation preflight, a campaign planner, a sanitized results format and an
 opt-in beta process. The worked example is the TDD Sonnet 5.5 candidate
 ([GUIDE](workflow/GUIDE.md)).
 
-**Upstream review pilot.** [Compare Superpowers 7.0.2 with 7.1.0](workflow/drift/README.md)
-for four inactive Sonnet and Opus candidates. The report leaves delivery and
-frozen experiments unchanged.
+## Review skill updates
+
+With Node.js 24, npm and Git, run these commands from the repository root.
+
+```sh
+npm ci --ignore-scripts
+npm run drift
+npm run drift:upstream
+```
+
+The first report checks the local baseline. The second compares four inactive
+Claude Code adaptations against a pinned Superpowers release. See the
+[maintainer guide](workflow/drift/README.md) for the review checklist and
+[GitHub Actions reports](https://github.com/guisam/agent-profiles-superpowers/actions/workflows/skill-drift.yml).
+These commands leave your agents and approvals unchanged.
 
 **Maintaining a skill set?** Read the one-page
 [summary for maintainers](FOR-MAINTAINERS.md) first.

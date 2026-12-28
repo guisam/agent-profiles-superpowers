@@ -16,14 +16,29 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, "../..");
 const { values } = parseArgs({
   options: {
-    ap: { type: "string", default: "../Agent-Profiles" },
+    ap: { type: "string" },
+    fetch: { type: "boolean" },
     upstream: { type: "string" },
     base: { type: "string" },
     json: { type: "boolean" },
     details: { type: "boolean" },
   },
 });
-const cli = resolve(values.ap, "bin/agent-profiles.ts");
+if (values.fetch && values.upstream)
+  throw new Error("Choose --fetch or --upstream, not both");
+function installedCli() {
+  try {
+    const pkg = fileURLToPath(import.meta.resolve("@guisam/agent-profiles/package.json"));
+    const { bin, version } = JSON.parse(readFileSync(pkg, "utf8"));
+    const expected = JSON.parse(readFileSync(join(repo, "package.json"), "utf8"))
+      .dependencies["@guisam/agent-profiles"];
+    if (version !== expected) throw new Error("Unexpected AP version " + version);
+    return join(dirname(pkg), bin["agent-profiles"]);
+  } catch (cause) {
+    throw new Error("Run npm ci --ignore-scripts in the companion root.", { cause });
+  }
+}
+const cli = values.ap ? resolve(values.ap, "bin/agent-profiles.ts") : installedCli();
 const manifest = readFileSync(join(here, "skill-drift.json"));
 const rows = JSON.parse(manifest);
 const names = [
@@ -96,6 +111,14 @@ function stage(dir, source, update) {
 
 const scratch = mkdtempSync(join(tmpdir(), "ap-superpowers-"));
 try {
+  if (values.fetch) {
+    values.upstream = join(scratch, "upstream.git");
+    execFileSync("git", ["init", "--quiet", "--bare", values.upstream]);
+    execFileSync("git", [
+      "-C", values.upstream, "fetch", "--quiet", "--no-tags", "--depth=1",
+      "https://github.com/obra/superpowers.git", revision,
+    ]);
+  }
   const current = join(scratch, "current");
   const before = join(scratch, "before");
   stage(current, repo, Boolean(values.upstream));
@@ -111,7 +134,7 @@ try {
       }),
     );
     if (report.some((row) => !row.current))
-      throw new Error("Unreadable skill or candidate. Check the pilot inputs.");
+      throw new Error("Unreadable skill or candidate. Check the comparison inputs.");
     if (values.json) console.log(JSON.stringify(report, null, 2));
     else {
       console.log(
@@ -120,6 +143,10 @@ try {
           (values.upstream ? " → " + revision : " baseline"),
       );
       console.log("Advisory only. All candidates remain inactive.");
+      const affected = report.filter((row) => row.reasons.length);
+      console.log(affected.length + " of " + report.length + " adaptations need review.");
+      if (affected.length)
+        console.log("Review security before adoption. Check removals and external dependencies separately.");
       for (const row of report) {
         console.log(
           "\n" +
@@ -144,8 +171,11 @@ try {
               row.rationale.evidence,
           );
         if (row.unavailable) console.log(row.unavailable);
-        for (const change of row.changes)
+        for (const change of row.changes) {
           console.log(change.status + " " + change.path);
+          if (change.securitySignals?.length)
+            console.log("  Review: " + change.securitySignals.join(", "));
+        }
       }
     }
   }

@@ -5,3 +5,5 @@ graft/
 evaluations/*/runs.jsonl
 evaluations/*/runs-*.jsonl
 __pycache__/
+
+/node_modules/
