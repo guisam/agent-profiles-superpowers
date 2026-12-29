@@ -36,6 +36,11 @@ Claude Code adaptations against a pinned Superpowers release. See the
 [GitHub Actions reports](https://github.com/guisam/agent-profiles-superpowers/actions/workflows/skill-drift.yml).
 These commands leave your agents and approvals unchanged.
 
+See the [brainstorming specification](workflow/drift/brainstorming/SPECIFICATION.md)
+and its [acceptance walkthrough](workflow/drift/brainstorming/acceptance.md)
+for how to distinguish an immediately actionable request from a design that
+needs informed review.
+
 **Maintaining a skill set?** Read the one-page
 [summary for maintainers](FOR-MAINTAINERS.md) first.
 

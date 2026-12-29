@@ -5,8 +5,26 @@ with [7.1.0](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ff
 The comparison uses the full upstream trees plus local statements of intent.
 The [manifest](skill-drift.json) records four inactive Claude Code experiments.
 Its reviewed values are comparison snapshots only. They confer no approval to
-ship a candidate. The three North Stars are companion proposals for review,
-not statements by the upstream authors.
+ship a candidate. The [brainstorming specification](brainstorming/SPECIFICATION.md) and two
+legacy intent files describe companion requirements. Upstream authors have
+not been asked to endorse them.
+
+## Brainstorming review
+
+In 0.2.1 the brainstorming specification replaces its former NORTH_STAR.md.
+Pull the updated checkout and run npm ci with Node 24. No configuration
+migration is needed. The runner stages the new document under the legacy
+name only in its temporary tree for AP 0.54.2. Expect “North Star changed”
+for the inactive brainstorming candidate until it is independently reviewed.
+The comparison snapshots have deliberately been preserved.
+
+Use the [manual scenarios](brainstorming/acceptance.md) to evaluate behavior.
+With a separate AP 0.75.0 build, run the following from the repository root
+to check mappings only. The pinned pilot CLI predates this command.
+
+~~~sh
+agent-profiles maintain verify workflow/drift/brainstorming/SPECIFICATION.md --root .
+~~~
 
 ## Run a review
 
@@ -21,7 +39,7 @@ npm run drift
 npm run drift:upstream
 ```
 
-The private companion tooling is version 0.2.0. Run npm ci again when upgrading
+The private companion tooling is version 0.2.1. Run npm ci again when upgrading
 from the pilot. It installs Agent Profiles 0.54.2 locally. No separate AP checkout,
 global install, signing key, model account or configuration migration is needed.
 

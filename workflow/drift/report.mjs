@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import {
   cpSync,
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -95,7 +96,10 @@ function stage(dir, source, update) {
           file !== join(packaged, "LICENSE"),
       });
     }
-    const star = join(source, "workflow/drift", name, "NORTH_STAR.md");
+    // The pinned AP CLI consumes the legacy filename in the temporary tree.
+    const folder = join(source, "workflow/drift", name);
+    const spec = join(folder, "SPECIFICATION.md");
+    const star = existsSync(spec) ? spec : join(folder, "NORTH_STAR.md");
     writeFileSync(join(dest, "NORTH_STAR.md"), readFileSync(star), {
       flag: "wx",
     });
