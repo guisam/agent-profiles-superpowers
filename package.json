@@ -1,16 +1,17 @@
 {
   "name": "agent-profiles-superpowers-pilot",
   "private": true,
-  "version": "0.2.1",
+  "version": "0.2.2",
   "engines": {
     "node": "24.x"
   },
   "scripts": {
-    "test": "node --test workflow/drift/report.test.mjs",
+    "verify:brainstorming": "agent-profiles maintain verify workflow/drift/brainstorming/SPECIFICATION.md --root .",
+    "test": "npm run verify:brainstorming && node --test workflow/drift/report.test.mjs",
     "drift:upstream": "node workflow/drift/report.mjs --fetch",
     "drift": "node workflow/drift/report.mjs"
   },
   "dependencies": {
-    "@guisam/agent-profiles": "0.54.2"
+    "@guisam/agent-profiles": "0.90.0"
   }
 }

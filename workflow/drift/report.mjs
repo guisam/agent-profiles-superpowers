@@ -96,11 +96,11 @@ function stage(dir, source, update) {
           file !== join(packaged, "LICENSE"),
       });
     }
-    // The pinned AP CLI consumes the legacy filename in the temporary tree.
+    // Older --base checkouts still use the previous filename.
     const folder = join(source, "workflow/drift", name);
     const spec = join(folder, "SPECIFICATION.md");
-    const star = existsSync(spec) ? spec : join(folder, "NORTH_STAR.md");
-    writeFileSync(join(dest, "NORTH_STAR.md"), readFileSync(star), {
+    const input = source === repo || existsSync(spec) ? spec : join(folder, "NORTH_STAR.md");
+    writeFileSync(join(dest, "SPECIFICATION.md"), readFileSync(input), {
       flag: "wx",
     });
   }
