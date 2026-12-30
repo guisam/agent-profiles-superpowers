@@ -12,10 +12,10 @@
     "reviewed": {
       "target": "84ca33d0b131e1d227b7b3946d56176ed0276fd569f88f49cfdb56d30ba4f53f",
       "canonical": "c4b2ae4759122a7d7fc9e2f91449bda30bff652f431ff1f68b74b218b8763c05",
-      "northStar": "1d82c5e141445606f9465c41ea502e1de85f7b9f79317f8b61ed122d96bb86af",
+      "specification": "9d15cc1255602ff175104c32cd15336842a18a328612223e4c482586b76b612a",
       "adaptation": "759b3a0c5d3c8951fc603bed86a87e12bc15681d7e172c4f24ab289f86e3a3f7",
       "files": {
-        "skills/brainstorming/NORTH_STAR.md": "def472af57432c434ee8da084889766bac9ef582306e75ec22f7bf04129171ea",
+        "skills/brainstorming/SPECIFICATION.md": "def472af57432c434ee8da084889766bac9ef582306e75ec22f7bf04129171ea",
         "skills/brainstorming/SKILL.md": "2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207",
         "skills/brainstorming/builder-check-prompt.md": "36d51a4723d6f0a3ce5811a0ea3b3a8424f07533947e1355f5d8cb8cce40c55e",
         "skills/brainstorming/scripts/frame-template.html": "6a8a4e58bd6a44b904e2e3c57de774481d909204597e1498de53f1b2fecc4c4e",
@@ -55,10 +55,10 @@
     "reviewed": {
       "target": "5b3384cb576234a39eb1a16d9a59f87efa81b33592e0461050d4ad880139f0dc",
       "canonical": "c46a778b2f708a7404291edf106b5afa546149935524d4eadf4f3427c0b5e7b5",
-      "northStar": "def4bc7f499eb5a7720d25cf2863443c7323340d8e9717a4bd983c35c0728182",
+      "specification": "5025aa98292f84c61bb60b932a71774c70464dbba0a6dd5d37cdfa538f585396",
       "adaptation": "ed798698e88a2b762104faa2871f60628cbcabb242543f9eca17a9c079091a18",
       "files": {
-        "skills/systematic-debugging/NORTH_STAR.md": "fb5c2f16034569e747e45577f4736daab05af2854b04c769e3e9d485383171bd",
+        "skills/systematic-debugging/SPECIFICATION.md": "fb5c2f16034569e747e45577f4736daab05af2854b04c769e3e9d485383171bd",
         "skills/systematic-debugging/SKILL.md": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
         "skills/systematic-debugging/condition-based-waiting-example.ts": "40ae5ebe497fdf310200e43fe986552546d0a22837c0d39e855db1cfd33eb88e",
         "skills/systematic-debugging/condition-based-waiting.md": "e89fec8400d6cd50f43407cec9fab50976ba4d55d0ec2eb51c0bd68036b54c26",
@@ -94,10 +94,10 @@
     "reviewed": {
       "target": "0ea73695d2381ba268d17ed44277b32d185069951f1eada079b012cc8e7d3e20",
       "canonical": "646f004a59e12675d7186694ddb32e92a8878bb4b8d19fe626b4d6ca6d2a7a9b",
-      "northStar": "6feec856a1fec736bf9672dfb0f06b393d5413edc58f9ecdcee6d91916435059",
+      "specification": "d10eb3635245d8563f16aef6c7979d0d9b06d81b6be3019e48f3bea0deb25cb9",
       "adaptation": "bd446f965112f984517f91a56e47fb8ddcf40686a3310cbeae62d0a36f524052",
       "files": {
-        "skills/test-driven-development/NORTH_STAR.md": "3d9fde0b27941b19830c1d3196db6283f0233a39af4c42b558853d98b87631fd",
+        "skills/test-driven-development/SPECIFICATION.md": "3d9fde0b27941b19830c1d3196db6283f0233a39af4c42b558853d98b87631fd",
         "skills/test-driven-development/SKILL.md": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
         "skills/test-driven-development/writing-good-tests.md": "51471c853306ff92ca8bb41dcaea05f31c0e46b03651f8f3c99754b7172f4ae1",
         "packages/test-driven-development-sonnet-5-5/0.1.0/LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
@@ -125,10 +125,10 @@
     "reviewed": {
       "target": "6c03260d17b45e0d81a9b1ba86f5ed685360b00096fb1a77684f955fec1b147c",
       "canonical": "646f004a59e12675d7186694ddb32e92a8878bb4b8d19fe626b4d6ca6d2a7a9b",
-      "northStar": "6feec856a1fec736bf9672dfb0f06b393d5413edc58f9ecdcee6d91916435059",
+      "specification": "d10eb3635245d8563f16aef6c7979d0d9b06d81b6be3019e48f3bea0deb25cb9",
       "adaptation": "ebf4efd64dc71b5d2b80944dff7e6f938c132b91f28c5cc51130ba7bf35451d7",
       "files": {
-        "skills/test-driven-development/NORTH_STAR.md": "3d9fde0b27941b19830c1d3196db6283f0233a39af4c42b558853d98b87631fd",
+        "skills/test-driven-development/SPECIFICATION.md": "3d9fde0b27941b19830c1d3196db6283f0233a39af4c42b558853d98b87631fd",
         "skills/test-driven-development/SKILL.md": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
         "skills/test-driven-development/writing-good-tests.md": "51471c853306ff92ca8bb41dcaea05f31c0e46b03651f8f3c99754b7172f4ae1",
         "packages/test-driven-development-opus-5-5/0.1.0/LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",

@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import {
   cpSync,
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -95,8 +96,11 @@ function stage(dir, source, update) {
           file !== join(packaged, "LICENSE"),
       });
     }
-    const star = join(source, "workflow/drift", name, "NORTH_STAR.md");
-    writeFileSync(join(dest, "NORTH_STAR.md"), readFileSync(star), {
+    // Older --base checkouts still use the previous filename.
+    const folder = join(source, "workflow/drift", name);
+    const spec = join(folder, "SPECIFICATION.md");
+    const input = source === repo || existsSync(spec) ? spec : join(folder, "NORTH_STAR.md");
+    writeFileSync(join(dest, "SPECIFICATION.md"), readFileSync(input), {
       flag: "wx",
     });
   }
